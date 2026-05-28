@@ -28,8 +28,16 @@ def sync_section(target_path: str, source_path: str, marker: str, fmt: str) -> N
             existing = f.read()
 
         if start in existing and end in existing:
-            before = existing[: existing.index(start)]
-            after = existing[existing.index(end) + len(end) :]
+            start_idx = existing.index(start)
+            end_idx = existing.index(end)
+            if end_idx <= start_idx:
+                print(
+                    f"Error: end marker appears before start marker in {target_path}",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            before = existing[:start_idx]
+            after = existing[end_idx + len(end) :]
             new_content = before + synced_section + after
         else:
             new_content = existing.rstrip("\n") + "\n\n" + synced_section
