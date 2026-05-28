@@ -4,7 +4,14 @@
 # Injects cavepathy SKILL.md content into the session if the active flag exists.
 
 FLAG_FILE="$HOME/.claude/.cavepathy-active"
-SKILL_FILE="$(cd "$(dirname "$0")/.." && pwd)/skills/cavepathy/SKILL.md"
+# Find skill file: env var override → standard plugin location → repo-relative (symlink install)
+if [[ -n "$CAVEPATHY_SKILL_FILE" ]] && [[ -f "$CAVEPATHY_SKILL_FILE" ]]; then
+  SKILL_FILE="$CAVEPATHY_SKILL_FILE"
+elif [[ -f "$HOME/.claude/skills/cavepathy/SKILL.md" ]]; then
+  SKILL_FILE="$HOME/.claude/skills/cavepathy/SKILL.md"
+else
+  SKILL_FILE="$(cd "$(dirname "$0")/.." && pwd)/skills/cavepathy/SKILL.md"
+fi
 
 if [[ ! -f "$FLAG_FILE" ]]; then
   exit 0
