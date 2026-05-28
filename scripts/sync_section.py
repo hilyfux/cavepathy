@@ -37,7 +37,11 @@ def sync_section(target_path: str, source_path: str, marker: str, fmt: str) -> N
                 )
                 sys.exit(1)
             before = existing[:start_idx]
-            after = existing[end_idx + len(end) :]
+            after_start = end_idx + len(end)
+            # Skip the newline immediately after the end marker to avoid accumulating blank lines
+            if after_start < len(existing) and existing[after_start] == "\n":
+                after_start += 1
+            after = existing[after_start:]
             new_content = before + synced_section + after
         else:
             new_content = existing.rstrip("\n") + "\n\n" + synced_section
