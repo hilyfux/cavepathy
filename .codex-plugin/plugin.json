@@ -1,0 +1,13 @@
+{
+  "name": "cavepathy",
+  "version": "0.1.0",
+  "description": "Compressed output with silent quality discipline. Talk less. Code better.",
+  "category": "Productivity",
+  "capabilities": ["Write"],
+  "skills": "./skills/",
+  "license": "MIT",
+  "author": {
+    "name": "cavepathy contributors"
+  },
+  "homepage": "https://github.com/hilyfux/cavepathy"
+}

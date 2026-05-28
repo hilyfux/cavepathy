@@ -1,0 +1,7 @@
+{
+  "name": "cavepathy",
+  "version": "0.1.0",
+  "description": "Compressed output with silent quality discipline. Talk less. Code better.",
+  "skills": "./skills/",
+  "license": "MIT"
+}
