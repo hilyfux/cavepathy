@@ -66,6 +66,8 @@ Silent rules (no output):
 
 ## Agents
 
+Agent definitions in `agents/` for platforms that support custom agent personas (Claude Code, Cursor, etc.). Each agent applies full cavepathy compression and Karpathy discipline by default.
+
 | Agent | Role |
 |---|---|
 | cavepathy-builder | Scoped build tasks; Simplicity First |
